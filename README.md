@@ -1,4 +1,4 @@
-![PyAhmia Logo](https://raw.githubusercontent.com/ritchiemwewa/pyahmia/refs/heads/master/img/pyahmia.png)
+![PyAhmia Logo](https://raw.githubusercontent.com/ritchiemwewa/pyahmia/refs/heads/master/assets/pyahmia.png)
 
 **PyAhmia** uses Ahmia.fi to search for hidden services on the Tor network  
 that match with a specified query, without an explicit requirement for Tor.
