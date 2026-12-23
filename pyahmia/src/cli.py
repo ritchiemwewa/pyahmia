@@ -1,11 +1,12 @@
 import argparse
 import time
 
+from rich import filesize
 from rich.status import Status
 
 from . import __pkg__, __version__
 from .api import Ahmia
-from .lib import console, print_results, export_csv, print_banner
+from .lib import ERR, OK, WARN, console, export_results, print_banner, show_results
 
 
 def create_parser() -> argparse.Namespace:
@@ -69,7 +70,7 @@ def create_parser() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def cli():
+def run():
     """
     Search hidden services on the Tor network.
     """
@@ -79,10 +80,10 @@ def cli():
     console.set_window_title(f"{__pkg__}, {__version__}")
     now: float = time.time()
     try:
-        print_banner(tor_mode=args.use_tor)
+        print_banner()
 
         ahmia = Ahmia(
-            user_agent=f"{__pkg__}/{__version__}; +https://codeberg.org/rly0nheart/{__pkg__}",
+            user_agent=f"{__pkg__}/{__version__}; +https://github.com/ritchiemwewa/{__pkg__}",
             use_tor=args.use_tor, no_cache=args.no_cache, timeout=args.timeout,
         )
 
@@ -94,19 +95,18 @@ def cli():
                 query=args.query, time_period=args.period, status=status
             )
 
-        print_results(search=search, limit=args.limit, show_all=args.all)
+        show_results(search=search, limit=args.limit, show_all=args.all)
 
         if args.export and (search.get("results") is not None):
-            outfile: str = export_csv(results=search.get("results"), path=args.query)
+            outfile = export_results(results=search.get("results"), path=args.query)
+            size = filesize.decimal(size=outfile.stat().st_size)
             console.log(
-                f"[bold #c7ff70]🖫[/bold #c7ff70] {search['total_count']} results exported: [link file://{outfile}]{outfile}"
+                f"{OK} Wrote {size} for {search['total_count']} results to: [link file://{outfile}]{outfile}"
             )
-
-
     except KeyboardInterrupt:
-        console.log("\n[bold yellow]✘[/bold yellow] User interruption detected ([bold yellow]CTRL+C[/bold yellow])")
+        console.log(f"\n{WARN} User interruption detected ([bold yellow]CTRL+C[/bold yellow])")
     except OSError as e:
-        console.log(f"[bold red]✘[/bold red] An error occurred:  {e}")
+        console.log(f"{ERR} An error occurred:  {e}")
     finally:
         elapsed: float = time.time() - now
-        console.log(f"[bold #c7ff70]✔[/bold #c7ff70] Finished in {elapsed:.2f} seconds.")
+        console.log(f"{OK} Finished in {elapsed:.2f} seconds.")
