@@ -143,5 +143,4 @@ This project is licensed under the MIT License, see
 the [LICENSE](https://github.com/ritchiemwewa/pyahmia/raw/branch/master/LICENSE) file for details.
 
 
-**Note**
-PyAhmia is not in any way affiliated with Ahmia.fi
+**Note:** PyAhmia is not in any way affiliated with Ahmia.fi
