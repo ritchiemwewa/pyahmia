@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.6] - 2026-12-23
+
+### Fixed
+ - `assets` link for logo in readme
+
+### Changed
+
+- Export filenames use `time.time()` to avoid overwriting previously written files with the same name
+- Export message shows the size of the written file
+- New banner, which no longer changes with Tor mode
+- Renamed `export_csv` to `export_results` (now returns a `Path`) and `print_results` to `show_results`
+- GitHub releases are created in their own workflow, after the PyPI upload succeeds
+
 ## [0.11.5] - 2026-12-23
 
 ### Changed

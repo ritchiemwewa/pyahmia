@@ -1,6 +1,6 @@
 [project]
 name = "pyahmia"
-version = "0.11.5"
+version = "0.11.6"
 description = "Search hidden services on the Tor network."
 license = "MIT"
 readme = "README.md"
